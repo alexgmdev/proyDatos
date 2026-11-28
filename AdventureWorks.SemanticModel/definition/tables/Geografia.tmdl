@@ -1,0 +1,49 @@
+table Geografia
+	lineageTag: 3ea75c2f-3012-4480-9780-49e8fa4275ba
+
+	column GeografiaId
+		dataType: int64
+		isHidden
+		lineageTag: 3ca4d3f8-1a0c-4df3-aeff-ce20427c53b9
+		summarizeBy: none
+		sourceColumn: GeografiaId
+
+	column Pais
+		dataType: string
+		lineageTag: 49555963-4524-41f2-8020-a33bb47ae8ad
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Pais
+
+	column Estado
+		dataType: string
+		lineageTag: 3d335414-7438-41e6-b003-5a2f989cbbc3
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column Ciudad
+		dataType: string
+		lineageTag: 7e927a71-ff7f-4605-89c8-a0c52b809303
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+	column CiudadCompleta
+		dataType: string
+		lineageTag: d0332ef7-8238-46eb-a52b-22e8a9b06fc1
+		summarizeBy: none
+		sourceColumn: CiudadCompleta
+
+	partition Geografia = m
+		mode: import
+		source =
+				let
+				    Leer = (nombre as text) as table =>
+				        Table.PromoteHeaders(Csv.Document(File.Contents(CarpetaDatos & "\" & nombre & ".csv"),
+				            [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+				    Origen = Leer("Geografia"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"GeografiaId", Int64.Type}, {"Pais", type text}, {"Estado", type text}, {"Ciudad", type text}, {"CiudadCompleta", type text}}, "en-US")
+				in
+				    Tipos
+

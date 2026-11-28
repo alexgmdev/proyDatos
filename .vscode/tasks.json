@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AdventureWorks · Ejecutar ETL",
+      "type": "process",
+      "command": "python",
+      "args": ["${workspaceFolder}/etl.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "AdventureWorks · Regenerar proyecto Power BI",
+      "type": "process",
+      "command": "python",
+      "args": ["${workspaceFolder}/crear_powerbi.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

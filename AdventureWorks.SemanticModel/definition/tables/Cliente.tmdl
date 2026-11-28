@@ -1,0 +1,37 @@
+table Cliente
+	isHidden
+	lineageTag: a6b29ceb-35e8-4613-aa65-791710524c73
+
+	column ClienteId
+		dataType: int64
+		isHidden
+		lineageTag: 6039d7b7-2262-4eb5-86f0-346cafe37597
+		summarizeBy: none
+		sourceColumn: ClienteId
+
+	column PersonaId
+		dataType: int64
+		isHidden
+		lineageTag: d876b571-69a1-452b-8690-52faa422379e
+		summarizeBy: none
+		sourceColumn: PersonaId
+
+	column TiendaId
+		dataType: int64
+		isHidden
+		lineageTag: 3e1e498a-6736-4b17-807b-925497597b68
+		summarizeBy: none
+		sourceColumn: TiendaId
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Leer = (nombre as text) as table =>
+				        Table.PromoteHeaders(Csv.Document(File.Contents(CarpetaDatos & "\" & nombre & ".csv"),
+				            [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+				    Origen = Leer("Cliente"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"ClienteId", Int64.Type}, {"PersonaId", Int64.Type}, {"TiendaId", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

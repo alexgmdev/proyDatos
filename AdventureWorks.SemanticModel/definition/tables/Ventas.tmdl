@@ -1,0 +1,155 @@
+table Ventas
+	lineageTag: 359343b6-8eef-4d0f-a947-f7ebc9c6dc0f
+
+	measure 'Ventas netas' = SUM(Ventas[VentaNeta])
+		formatString: "USD "#,0.00
+		lineageTag: 631643c9-6ca9-43d3-8142-91495fd1c835
+
+	measure 'Ventas brutas' = SUM(Ventas[VentaBruta])
+		formatString: "USD "#,0.00
+		lineageTag: 4aad70f2-6e2c-4a9d-8318-002f1b976695
+
+	measure Descuentos = SUM(Ventas[Descuento])
+		formatString: "USD "#,0.00
+		lineageTag: e2d304c6-bda5-4078-b3a3-2ffae2b99b0f
+
+	measure Pedidos = DISTINCTCOUNT(Ventas[PedidoId])
+		formatString: #,0
+		lineageTag: 8f4aa4b7-d4ef-43b4-8ade-cc27e65afd56
+
+	measure 'Unidades vendidas' = SUM(Ventas[Unidades])
+		formatString: #,0
+		lineageTag: f0317632-cb07-4fc2-965b-379cd8d7761f
+
+	measure 'Ticket promedio' = DIVIDE([Ventas netas], [Pedidos])
+		formatString: "USD "#,0.00
+		lineageTag: 47b8713e-73ca-4a99-ae5e-22cc3e046714
+
+	measure 'Ventas Internet' = CALCULATE([Ventas netas], KEEPFILTERS(Ventas[Canal] = "Internet"))
+		formatString: "USD "#,0.00
+		lineageTag: 6d96dde8-f2df-4468-847a-4f5361bf2319
+
+	measure 'Ventas Revendedores' = CALCULATE([Ventas netas], KEEPFILTERS(Ventas[Canal] = "Revendedores"))
+		formatString: "USD "#,0.00
+		lineageTag: 99b42698-7f93-46ea-884b-a837a0a800ae
+
+	measure '% descuento' = DIVIDE([Descuentos], [Ventas brutas])
+		formatString: 0.0%
+		lineageTag: f7e8320f-caaa-40aa-a4b6-432dcb07ea3d
+
+	column PedidoId
+		dataType: int64
+		isHidden
+		lineageTag: 8725ff52-98dd-4636-a16e-fb1b39ad2242
+		summarizeBy: none
+		sourceColumn: PedidoId
+
+	column LineaId
+		dataType: int64
+		isHidden
+		lineageTag: 75ab7cb7-d556-41d1-afbe-df0f0cb71594
+		summarizeBy: none
+		sourceColumn: LineaId
+
+	column FechaId
+		dataType: int64
+		isHidden
+		lineageTag: 1b5d8604-60b8-4a0c-866e-359ba1664bb8
+		summarizeBy: none
+		sourceColumn: FechaId
+
+	column ProductoId
+		dataType: int64
+		isHidden
+		lineageTag: 044bd021-4d21-4f90-a76d-75e074320bd0
+		summarizeBy: none
+		sourceColumn: ProductoId
+
+	column SucursalId
+		dataType: int64
+		isHidden
+		lineageTag: 9bf85f55-1a4e-4203-aa98-a19ba8fc1f8c
+		summarizeBy: none
+		sourceColumn: SucursalId
+
+	column GeografiaId
+		dataType: int64
+		isHidden
+		lineageTag: 6b4eb5e8-5f5e-402c-a1e4-2cfd779e62a9
+		summarizeBy: none
+		sourceColumn: GeografiaId
+
+	column PromocionId
+		dataType: int64
+		isHidden
+		lineageTag: 82384279-58de-46d8-a7c5-d535112d751f
+		summarizeBy: none
+		sourceColumn: PromocionId
+
+	column ClienteId
+		dataType: int64
+		isHidden
+		lineageTag: d63589c4-7ab2-4f2d-b338-e368b7556701
+		summarizeBy: none
+		sourceColumn: ClienteId
+
+	column Canal
+		dataType: string
+		lineageTag: 0b1571a5-336f-4693-b857-bfba83ad9ae1
+		summarizeBy: none
+		sourceColumn: Canal
+
+	column Unidades
+		dataType: int64
+		isHidden
+		lineageTag: 44190dac-a3ce-4b5b-82bc-0eb5f7ec934f
+		summarizeBy: none
+		sourceColumn: Unidades
+
+	column PrecioUnitario
+		dataType: double
+		isHidden
+		lineageTag: bd541cb6-50be-47d6-9655-7ef246d561bb
+		summarizeBy: none
+		sourceColumn: PrecioUnitario
+
+	column TasaDescuento
+		dataType: double
+		isHidden
+		lineageTag: be4d4695-9f4f-4ba1-bd85-9e328d84f649
+		summarizeBy: none
+		sourceColumn: TasaDescuento
+
+	column VentaBruta
+		dataType: double
+		isHidden
+		lineageTag: 73e49635-c67d-49d8-bb55-030f9d42f1e7
+		summarizeBy: none
+		sourceColumn: VentaBruta
+
+	column Descuento
+		dataType: double
+		isHidden
+		lineageTag: 2d661963-9226-40da-8db7-385d8f6dbe7d
+		summarizeBy: none
+		sourceColumn: Descuento
+
+	column VentaNeta
+		dataType: double
+		isHidden
+		lineageTag: 9a583ce2-634d-46e4-9d6f-5ab82525b0a5
+		summarizeBy: none
+		sourceColumn: VentaNeta
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Leer = (nombre as text) as table =>
+				        Table.PromoteHeaders(Csv.Document(File.Contents(CarpetaDatos & "\" & nombre & ".csv"),
+				            [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+				    Origen = Table.Combine({Leer("InternetSales"), Leer("ResellerSales")}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"PedidoId", Int64.Type}, {"LineaId", Int64.Type}, {"FechaId", Int64.Type}, {"ProductoId", Int64.Type}, {"SucursalId", Int64.Type}, {"GeografiaId", Int64.Type}, {"PromocionId", Int64.Type}, {"ClienteId", Int64.Type}, {"Canal", type text}, {"Unidades", Int64.Type}, {"PrecioUnitario", type number}, {"TasaDescuento", type number}, {"VentaBruta", type number}, {"Descuento", type number}, {"VentaNeta", type number}}, "en-US")
+				in
+				    Tipos
+

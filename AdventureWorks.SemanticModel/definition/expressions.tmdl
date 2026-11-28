@@ -1,0 +1,5 @@
+expression CarpetaDatos = "C:\Users\ESTIVEN MARTINEZ\Documents\Codex\2026-11-28\m-dulo-etl-m-dulo-de\outputs\AdventureWorks\datos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f4c8f67e-432b-4b1c-9c85-f53c6a141b82
+
+	annotation PBI_ResultType = Text
+

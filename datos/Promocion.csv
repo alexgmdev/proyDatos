@@ -1,0 +1,17 @@
+PromocionId,Promocion,Tipo,CategoriaOferta
+1,Sin descuento,No Discount,No Discount
+2,Volume Discount 11 to 14,Volume Discount,Reseller
+3,Volume Discount 15 to 24,Volume Discount,Reseller
+4,Volume Discount 25 to 40,Volume Discount,Reseller
+5,Volume Discount 41 to 60,Volume Discount,Reseller
+6,Volume Discount over 60,Volume Discount,Reseller
+7,Mountain-100 Clearance Sale,Discontinued Product,Reseller
+8,Sport Helmet Discount-2002,Seasonal Discount,Reseller
+9,Road-650 Overstock,Excess Inventory,Reseller
+10,Mountain Tire Sale,Excess Inventory,Customer
+11,Sport Helmet Discount-2003,Seasonal Discount,Reseller
+12,LL Road Frame Sale,Excess Inventory,Reseller
+13,Touring-3000 Promotion,New Product,Reseller
+14,Touring-1000 Promotion,New Product,Reseller
+15,Half-Price Pedal Sale,Seasonal Discount,Customer
+16,Mountain-500 Silver Clearance Sale,Discontinued Product,Reseller

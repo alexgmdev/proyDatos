@@ -5,13 +5,14 @@ Proyecto de VS Code y Power BI Desktop para los módulos **ETL y visualización*
 ## Abrir el proyecto
 
 1. Abre `AdventureWorks.code-workspace` en VS Code. El ETL usa Python 3 y la biblioteca estándar.
-2. Abre `AdventureWorks.pbip` en Power BI Desktop. El proyecto trae su caché de datos. Para recargar o reconstruir la caché, usa **Inicio → Actualizar**. Si Power BI solicita configuración para el origen local, selecciona la conexión correspondiente a los archivos del proyecto.
+2. Abre `AdventureWorks.pbip` en Power BI Desktop. Si acabas de clonar el proyecto o lo guardaste en otra carpeta, ejecuta primero `python crear_powerbi.py` desde la raíz para configurar la ruta local de los datos. En Power BI, usa **Inicio → Actualizar** para cargar los CSV y reconstruir la caché.
 3. Para volver a generar los datos, ejecuta **Ctrl+Shift+B** en VS Code o `python etl.py`. Después actualiza el informe en Power BI. Si mueves la carpeta, cambia **CarpetaDatos** en **Transformar datos → Editar parámetros** y actualiza. También puedes ejecutar `python crear_powerbi.py` antes de abrir el informe para regenerar las definiciones con la ruta nueva. La regeneración escribe de nuevo las definiciones que administra el script.
 
 ## Fuente y carga
 
 - `fuente/AdventureWorks-oltp-install-script.zip` es la exportación oficial usada por el ETL. Contiene los registros operacionales y el script de instalación. El ETL lee las tablas directamente del ZIP, por lo que también funciona sin una instancia SQL Server.
 - `fuente/AdventureWorks2022.bak` y `fuente/AdventureWorksDW2022.bak` son los respaldos de Microsoft para SQL Server 2022. Se pueden restaurar en SQL Server usando SSMS. El ZIP que alimenta el tablero es una publicación independiente de esos respaldos. La bodega original DW queda disponible para comparación y los datamarts se reconstruyen desde OLTP.
+- Los respaldos `.bak` se distribuyen con Git LFS. Para descargarlos después de clonar, ejecuta `git lfs install` y `git lfs pull` en la raíz del repositorio.
 - `datos/Ventas.sqlite` contiene las dimensiones y los dos hechos en tablas físicas con claves primarias y foráneas. Power BI consume los CSV del mismo proceso, anexando los dos hechos en la tabla `Ventas` para compartir segmentadores.
 - `datos/control-etl.json` registra el rango de fechas, conteos, sumas y el máximo desfase de redondeo contra los subtotales de los pedidos.
 

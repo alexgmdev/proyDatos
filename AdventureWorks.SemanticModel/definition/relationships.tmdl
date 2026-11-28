@@ -1,0 +1,24 @@
+relationship 78f7a836-37c0-5827-9db9-945921cfd019
+	fromColumn: Ventas.FechaId
+	toColumn: Fecha.FechaId
+
+relationship b7945ac8-c1bc-5984-a057-cb79fcfb9ed0
+	fromColumn: Ventas.ProductoId
+	toColumn: Producto.ProductoId
+
+relationship 1d1a24b4-5d32-5f46-9b11-916c51b0ff8e
+	fromColumn: Ventas.SucursalId
+	toColumn: Sucursal.SucursalId
+
+relationship 33fcb811-d454-5e9a-b80a-ea4a8f2cfe52
+	fromColumn: Ventas.GeografiaId
+	toColumn: Geografia.GeografiaId
+
+relationship c53bcf5f-148e-5cb6-b588-768df463e345
+	fromColumn: Ventas.PromocionId
+	toColumn: Promocion.PromocionId
+
+relationship f16371d9-7405-59c0-89c6-298bf3c76ca6
+	fromColumn: Ventas.ClienteId
+	toColumn: Cliente.ClienteId
+

@@ -1,0 +1,40 @@
+table Promocion
+	lineageTag: d4a10cbe-9b2e-4d62-921f-e68bfa81bf68
+
+	column PromocionId
+		dataType: int64
+		isHidden
+		lineageTag: 1406a10d-594f-4fdd-aede-c7bd034f25b7
+		summarizeBy: none
+		sourceColumn: PromocionId
+
+	column Promocion
+		dataType: string
+		lineageTag: 9bd7b51f-0305-4182-be0b-59298da05e46
+		summarizeBy: none
+		sourceColumn: Promocion
+
+	column Tipo
+		dataType: string
+		lineageTag: 71f9e419-b784-4bc5-b7eb-093402421b72
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column CategoriaOferta
+		dataType: string
+		lineageTag: e5e66e4a-7438-4ead-a6e2-25f89c835fc6
+		summarizeBy: none
+		sourceColumn: CategoriaOferta
+
+	partition Promocion = m
+		mode: import
+		source =
+				let
+				    Leer = (nombre as text) as table =>
+				        Table.PromoteHeaders(Csv.Document(File.Contents(CarpetaDatos & "\" & nombre & ".csv"),
+				            [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+				    Origen = Leer("Promocion"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"PromocionId", Int64.Type}, {"Promocion", type text}, {"Tipo", type text}, {"CategoriaOferta", type text}}, "en-US")
+				in
+				    Tipos
+
