@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "db6e42676e3305b5d52c",
   "position": {
     "x": 726,
     "y": 270,
-    "z": 12000,
-    "height": 260,
     "width": 682,
+    "height": 260,
+    "z": 12000,
     "tabOrder": 12000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Fecha.PeriodoTrimestre",
-              "nativeQueryRef": "PeriodoTrimestre",
-              "active": true
+              "nativeQueryRef": "PeriodoTrimestre"
             }
           ]
         },

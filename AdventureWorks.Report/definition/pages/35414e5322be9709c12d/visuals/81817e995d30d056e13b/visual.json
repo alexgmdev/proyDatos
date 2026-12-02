@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "81817e995d30d056e13b",
   "position": {
     "x": 726,
     "y": 695,
-    "z": 18000,
-    "height": 195,
     "width": 682,
+    "height": 195,
+    "z": 18000,
     "tabOrder": 18000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Ventas.Canal",
-              "nativeQueryRef": "Canal",
-              "active": true
+              "nativeQueryRef": "Canal"
             }
           ]
         },

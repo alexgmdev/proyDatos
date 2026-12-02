@@ -1,18 +1,15 @@
 table Sucursal
-	lineageTag: aeb3ad03-47ae-4ce7-be89-3d2403ff119d
 
 	column SucursalId
 		dataType: int64
-		isHidden
-		lineageTag: fb0d31b0-09ed-4d7d-9e5f-6c73f9677f8a
-		summarizeBy: none
 		sourceColumn: SucursalId
+		summarizeBy: none
+		isHidden
 
 	column Sucursal
 		dataType: string
-		lineageTag: ba240fc9-0915-444b-9ee7-aae2de0cdf04
-		summarizeBy: none
 		sourceColumn: Sucursal
+		summarizeBy: none
 
 	partition Sucursal = m
 		mode: import
@@ -25,4 +22,3 @@ table Sucursal
 				    Tipos = Table.TransformColumnTypes(Origen, {{"SucursalId", Int64.Type}, {"Sucursal", type text}}, "en-US")
 				in
 				    Tipos
-

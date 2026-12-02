@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "2bc380e385ac354f13d7",
   "position": {
     "x": 824,
     "y": 172,
-    "z": 9000,
-    "height": 80,
     "width": 186,
+    "height": 80,
+    "z": 9000,
     "tabOrder": 9000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Producto.Categoria",
-              "nativeQueryRef": "Categoria",
-              "active": true
+              "nativeQueryRef": "Categoria"
             }
           ]
         }

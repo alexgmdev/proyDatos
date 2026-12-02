@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "7ab3199ffe420418a9e9",
   "position": {
     "x": 32,
     "y": 270,
-    "z": 12000,
-    "height": 620,
     "width": 683,
+    "height": 620,
+    "z": 12000,
     "tabOrder": 12000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Sucursal.Sucursal",
-              "nativeQueryRef": "Sucursal",
-              "active": true
+              "nativeQueryRef": "Sucursal"
             }
           ]
         },

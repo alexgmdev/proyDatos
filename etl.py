@@ -2,12 +2,17 @@
 import argparse
 import csv
 import json
+import os
+import shutil
 import sqlite3
+import subprocess
+import sys
 from collections import Counter
+from configparser import ConfigParser
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, TemporaryFile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +34,15 @@ MONTHS = "Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre N
 
 def fields(table):
     return [tuple(col.split()) for col in SCHEMA[table].split(", ")]
+
+
+def constraints(table, prefix=""):
+    if table not in MARTS:
+        return [f"PRIMARY KEY ({DIM_KEYS[table]})"]
+    return ["PRIMARY KEY (PedidoId, LineaId)"] + [
+        f"FOREIGN KEY ({key}) REFERENCES {prefix}{dim} ({key})"
+        for dim, key in DIM_KEYS.items()
+    ]
 
 
 def read_rows(source, table):
@@ -156,12 +170,7 @@ def write_datamarts(target, data, audit):
                 cols = fields(table)
                 definitions = [f"{name} " + ("INTEGER" if kind == "int" else "TEXT")
                                for name, kind in cols]
-                if table in MARTS:
-                    definitions.append("PRIMARY KEY (PedidoId, LineaId)")
-                    definitions.extend(f"FOREIGN KEY ({key}) REFERENCES {dim} ({key})"
-                                       for dim, key in DIM_KEYS.items())
-                else:
-                    definitions.append(f"PRIMARY KEY ({cols[0][0]})")
+                definitions.extend(constraints(table))
                 db.execute(f"CREATE TABLE {table} ({', '.join(definitions)})")
                 placeholders = ", ".join("?" for _ in cols)
                 db.executemany(f"INSERT INTO {table} VALUES ({placeholders})",
@@ -176,14 +185,92 @@ def write_datamarts(target, data, audit):
             file.replace(target / file.name)
 
 
+def load_postgres(executable, data, connection_env):
+    prefix = "bodega_ventas."
+    types = {"int": "integer", "string": "text", "date": "date",
+             "money": "numeric", "decimal": "numeric"}
+    with TemporaryFile(mode="w+", encoding="utf-8", newline="") as script:
+        script.write("BEGIN;\n")
+        script.write("SELECT pg_advisory_xact_lock(hashtext('bodega_ventas'));\n")
+        script.write(f"CREATE SCHEMA IF NOT EXISTS {prefix[:-1]};\n")
+        for table in data:
+            definitions = [f"{name} {types[kind]}" for name, kind in fields(table)]
+            definitions.extend(constraints(table, prefix))
+            script.write(f"CREATE TABLE IF NOT EXISTS {prefix}{table} ({', '.join(definitions)});\n")
+        tables = ", ".join(prefix + table for table in data)
+        script.write(f"TRUNCATE {tables};\n")
+        writer = csv.writer(script)
+        for table, rows in data.items():
+            columns = ", ".join(name for name, _ in fields(table))
+            text_columns = ", ".join(name for name, kind in fields(table) if kind == "string")
+            options = f"FORMAT csv, FORCE_NOT_NULL ({text_columns})" if text_columns else "FORMAT csv"
+            script.write(f"COPY {prefix}{table} ({columns}) FROM STDIN WITH ({options});\n")
+            writer.writerows(rows)
+            script.write("\\.\n")
+        script.write("COMMIT;\n")
+        script.flush()
+        script.seek(0)
+        subprocess.run(
+            [executable, "-X", "-v", "ON_ERROR_STOP=1", "-f", "-"],
+            stdin=script,
+            env={**connection_env, "PGCLIENTENCODING": "UTF8"},
+            check=True,
+        )
+
+
+def find_psql():
+    executable = shutil.which("psql")
+    if executable:
+        return executable
+    if os.name == "nt":
+        install_dir = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "PostgreSQL"
+        versions = sorted(
+            (path for path in install_dir.glob("*") if path.name.isdecimal()),
+            key=lambda path: int(path.name),
+            reverse=True,
+        )
+        for version in versions:
+            executable = version / "bin" / "psql.exe"
+            if executable.is_file():
+                return executable
+    return "psql"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fuente", type=Path, default=ROOT / "fuente" / "AdventureWorks-oltp-install-script.zip")
     parser.add_argument("--destino", type=Path, default=ROOT / "datos")
+    postgres = parser.add_mutually_exclusive_group()
+    postgres.add_argument("--postgres", dest="postgres", action="store_true",
+                          help="Exige la carga a PostgreSQL. Se activa automáticamente con una base configurada.")
+    postgres.add_argument("--no-postgres", dest="postgres", action="store_false",
+                          help="Solo genera los archivos locales.")
+    parser.set_defaults(postgres=None)
+    parser.add_argument("--psql", help="Ruta al ejecutable psql de PostgreSQL.")
     args = parser.parse_args()
+    config = ConfigParser(interpolation=None)
+    config.read(ROOT / "postgres.ini", encoding="utf-8")
+    connection_env = os.environ.copy()
+    if config.has_section("postgresql"):
+        for field, variable in (
+            ("host", "PGHOST"), ("port", "PGPORT"), ("user", "PGUSER"), ("database", "PGDATABASE")
+        ):
+            value = config.get("postgresql", field, fallback="")
+            if value:
+                connection_env[variable] = value
+    database = connection_env.get("PGDATABASE")
+    if args.postgres and not database:
+        parser.error("--postgres requiere database en postgres.ini o la variable PGDATABASE")
     with ZipFile(args.fuente) as source:
         data, audit = transform(source)
     write_datamarts(args.destino, data, audit)
+    if database and args.postgres is not False:
+        try:
+            load_postgres(args.psql or find_psql(), data, connection_env)
+        except FileNotFoundError:
+            sys.exit("No se encontró psql. Indica su ruta con --psql.")
+        except subprocess.CalledProcessError:
+            sys.exit("Falló la carga a PostgreSQL. Revisa el error de psql. Los archivos locales ya se generaron.")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
 
 

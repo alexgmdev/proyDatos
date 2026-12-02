@@ -21,4 +21,3 @@ relationship c53bcf5f-148e-5cb6-b588-768df463e345
 relationship f16371d9-7405-59c0-89c6-298bf3c76ca6
 	fromColumn: Ventas.ClienteId
 	toColumn: Cliente.ClienteId
-

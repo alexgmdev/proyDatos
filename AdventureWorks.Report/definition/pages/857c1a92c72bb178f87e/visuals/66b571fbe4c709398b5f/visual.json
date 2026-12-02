@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "66b571fbe4c709398b5f",
   "position": {
     "x": 731,
     "y": 270,
-    "z": 13000,
-    "height": 275,
     "width": 677,
+    "height": 275,
+    "z": 13000,
     "tabOrder": 13000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Geografia.Pais",
-              "nativeQueryRef": "Pais",
-              "active": true
+              "nativeQueryRef": "Pais"
             }
           ]
         },

@@ -1,16 +1,11 @@
 model Model
 	culture: es-CO
-	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
-	dataAccessOptions
-		legacyRedirects
-		returnErrorValuesAsNull
+	defaultPowerBIDataSourceVersion: powerBI_V3
 
-annotation __PBI_TimeIntelligenceEnabled = 0
+	annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["CarpetaDatos", "Fecha", "Producto", "Sucursal", "Geografia", "Promocion", "Cliente", "Ventas"]
-
-annotation PBI_ProTooling = ["DevMode"]
+	annotation PBI_QueryOrder = ["CarpetaDatos", "Fecha", "Producto", "Sucursal", "Geografia", "Promocion", "Cliente", "Ventas"]
 
 ref table Fecha
 ref table Producto
@@ -19,4 +14,3 @@ ref table Geografia
 ref table Promocion
 ref table Cliente
 ref table Ventas
-

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "9f47f2c969c528298e4c",
   "position": {
     "x": 32,
     "y": 172,
-    "z": 5000,
-    "height": 80,
     "width": 186,
+    "height": 80,
+    "z": 5000,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Fecha.Anio",
-              "nativeQueryRef": "Anio",
-              "active": true
+              "nativeQueryRef": "Anio"
             }
           ]
         }

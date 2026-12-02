@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "8a09a795ad7e42f12ded",
   "position": {
     "x": 32,
     "y": 546,
-    "z": 13000,
-    "height": 344,
     "width": 1376,
+    "height": 344,
+    "z": 13000,
     "tabOrder": 13000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Fecha.PeriodoMes",
-              "nativeQueryRef": "PeriodoMes",
-              "active": true
+              "nativeQueryRef": "PeriodoMes"
             }
           ]
         },
@@ -134,6 +133,9 @@
       ],
       "dataPoint": [
         {
+          "selector": {
+            "metadata": "Ventas.Ventas Internet"
+          },
           "properties": {
             "fill": {
               "solid": {
@@ -146,12 +148,12 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Ventas.Ventas Internet"
           }
         },
         {
+          "selector": {
+            "metadata": "Ventas.Ventas Revendedores"
+          },
           "properties": {
             "fill": {
               "solid": {
@@ -164,9 +166,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Ventas.Ventas Revendedores"
           }
         }
       ],

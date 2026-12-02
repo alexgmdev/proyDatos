@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "8b49ba9a5afc3269fb9b",
   "position": {
     "x": 723,
     "y": 397,
-    "z": 17000,
-    "height": 238,
     "width": 685,
+    "height": 238,
+    "z": 17000,
     "tabOrder": 17000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Promocion.Promocion",
-              "nativeQueryRef": "Promocion",
-              "active": true
+              "nativeQueryRef": "Promocion"
             }
           ]
         },

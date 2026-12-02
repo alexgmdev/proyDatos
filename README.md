@@ -18,6 +18,25 @@ Proyecto de VS Code y Power BI Desktop para los módulos **ETL y visualización*
 
 [Descargas y guía oficial de restauración de AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms)
 
+## Cargar la bodega en PostgreSQL y verla en pgAdmin
+
+1. En pgAdmin, conéctate a tu servidor PostgreSQL y crea una base vacía llamada `adventureworks_ventas`. Usa un usuario con permisos para crear esquemas en esa base.
+2. Abre `postgres.ini` en VS Code. El archivo ya está configurado para `localhost:5432`, usuario `postgres` y base `adventureworks_ventas`. Cambia esos valores si tu conexión en pgAdmin usa otros. Si omites un valor, se puede tomar de la variable de entorno `PG*` correspondiente.
+3. En VS Code, presiona **Ctrl+Shift+B** o ejecuta `python etl.py` desde la raíz del proyecto. El ETL busca `psql` en el PATH y en la carpeta estándar de PostgreSQL en Windows. Si lo instalaste en otra ubicación, puedes indicar la ruta con `--psql`.
+
+   Si tu servidor requiere contraseña, puedes guardarla en el [archivo de contraseñas de PostgreSQL](https://www.postgresql.org/docs/18/libpq-pgpass.html), ubicado en `%APPDATA%\postgresql\pgpass.conf` en Windows.
+4. En pgAdmin, actualiza el árbol de la base y abre **Schemas → bodega_ventas → Tables**. En **Query Tool**, puedes comprobar ambos canales con esta consulta.
+
+   ```sql
+   SELECT 'Internet' AS canal, COUNT(*) AS lineas, SUM(ventaneta) AS venta_neta
+   FROM bodega_ventas.internetsales
+   UNION ALL
+   SELECT 'Revendedores', COUNT(*), SUM(ventaneta)
+   FROM bodega_ventas.resellersales;
+   ```
+
+Cada carga reemplaza los datos de las ocho tablas de `bodega_ventas` en una sola transacción. Si falla, PostgreSQL conserva la versión anterior. El ETL también genera SQLite, los CSV de Power BI y el archivo de control. Puedes ejecutar `python etl.py --no-postgres` para generar solo esos archivos.
+
 ## Modelo dimensional
 
 ```mermaid

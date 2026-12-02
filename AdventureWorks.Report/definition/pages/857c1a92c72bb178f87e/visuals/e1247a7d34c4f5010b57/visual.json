@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "e1247a7d34c4f5010b57",
   "position": {
     "x": 1022,
     "y": 172,
-    "z": 10000,
-    "height": 80,
     "width": 186,
+    "height": 80,
+    "z": 10000,
     "tabOrder": 10000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Geografia.CiudadCompleta",
-              "nativeQueryRef": "CiudadCompleta",
-              "active": true
+              "nativeQueryRef": "CiudadCompleta"
             }
           ]
         }

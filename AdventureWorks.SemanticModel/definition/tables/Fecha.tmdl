@@ -1,53 +1,43 @@
 table Fecha
-	lineageTag: e6294726-23f5-414b-86b1-46ad4a6f9cba
 	dataCategory: Time
 
 	column FechaId
 		dataType: int64
-		isHidden
-		lineageTag: e00849c6-9e00-43cb-8cc4-3459281593e9
-		summarizeBy: none
 		sourceColumn: FechaId
+		summarizeBy: none
+		isHidden
 
 	column Fecha
 		dataType: dateTime
-		isKey
-		formatString: yyyy-MM-dd
-		lineageTag: 97065e2f-1ee8-4342-890c-20f5c99ebd09
-		summarizeBy: none
 		sourceColumn: Fecha
-
-		annotation UnderlyingDateTimeDataType = Date
+		summarizeBy: none
+		formatString: yyyy-MM-dd
+		isKey
 
 	column Anio
 		dataType: int64
-		lineageTag: 86722ee9-198d-4e5f-8417-7ea9fb865650
-		summarizeBy: none
 		sourceColumn: Anio
+		summarizeBy: none
 
 	column Trimestre
 		dataType: string
-		lineageTag: db560042-b562-4dcd-9356-0843adb9c0b4
-		summarizeBy: none
 		sourceColumn: Trimestre
+		summarizeBy: none
 
 	column Mes
 		dataType: string
-		lineageTag: 04f72950-c207-4f72-9d95-596008e029fb
-		summarizeBy: none
 		sourceColumn: Mes
+		summarizeBy: none
 
 	column PeriodoMes
 		dataType: string
-		lineageTag: 079de171-c1dd-420e-86e5-e6350ca2d000
-		summarizeBy: none
 		sourceColumn: PeriodoMes
+		summarizeBy: none
 
 	column PeriodoTrimestre
 		dataType: string
-		lineageTag: 1d4a4bfd-09d4-4d8b-921b-ea36bb7cf8ad
-		summarizeBy: none
 		sourceColumn: PeriodoTrimestre
+		summarizeBy: none
 
 	partition Fecha = m
 		mode: import
@@ -60,4 +50,3 @@ table Fecha
 				    Tipos = Table.TransformColumnTypes(Origen, {{"FechaId", Int64.Type}, {"Fecha", type date}, {"Anio", Int64.Type}, {"Trimestre", type text}, {"Mes", type text}, {"PeriodoMes", type text}, {"PeriodoTrimestre", type text}}, "en-US")
 				in
 				    Tipos
-

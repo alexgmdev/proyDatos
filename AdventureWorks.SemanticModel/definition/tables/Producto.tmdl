@@ -1,36 +1,30 @@
 table Producto
-	lineageTag: 8d5a3569-90fc-4925-ac9c-69508f7293bd
 
 	column ProductoId
 		dataType: int64
-		isHidden
-		lineageTag: 2af76ad8-8566-4374-aa6c-68e3d48a3685
-		summarizeBy: none
 		sourceColumn: ProductoId
+		summarizeBy: none
+		isHidden
 
 	column Producto
 		dataType: string
-		lineageTag: c091c26b-52e1-4b39-a445-ca98a241c434
-		summarizeBy: none
 		sourceColumn: Producto
+		summarizeBy: none
 
 	column SKU
 		dataType: string
-		lineageTag: b3f49e38-0add-4c08-8d3f-56c6009b75e2
-		summarizeBy: none
 		sourceColumn: SKU
+		summarizeBy: none
 
 	column Categoria
 		dataType: string
-		lineageTag: b0ecd703-cb2c-47ac-8dc4-f831429d521b
-		summarizeBy: none
 		sourceColumn: Categoria
+		summarizeBy: none
 
 	column Subcategoria
 		dataType: string
-		lineageTag: 5c3219ba-3975-4239-9fb8-590b0cb7963a
-		summarizeBy: none
 		sourceColumn: Subcategoria
+		summarizeBy: none
 
 	partition Producto = m
 		mode: import
@@ -43,4 +37,3 @@ table Producto
 				    Tipos = Table.TransformColumnTypes(Origen, {{"ProductoId", Int64.Type}, {"Producto", type text}, {"SKU", type text}, {"Categoria", type text}, {"Subcategoria", type text}}, "en-US")
 				in
 				    Tipos
-

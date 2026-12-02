@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "4e5c506c592c45d903ad",
   "position": {
     "x": 494,
     "y": 172,
-    "z": 7000,
-    "height": 80,
     "width": 219,
+    "height": 80,
+    "z": 7000,
     "tabOrder": 7000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Fecha.PeriodoMes",
-              "nativeQueryRef": "PeriodoMes",
-              "active": true
+              "nativeQueryRef": "PeriodoMes"
             }
           ]
         }
